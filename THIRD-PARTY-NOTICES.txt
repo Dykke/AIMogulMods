@@ -1,0 +1,32 @@
+Third party parts of this pack
+
+The files below are redistributed under their own licences. The licence texts
+that were available when the pack was made are in the licenses folder.
+
+BepInEx 6.0.0-be.793 (changed, see LOADER-SOURCE.txt)
+  LGPL-2.1. https://github.com/BepInEx/BepInEx
+  Files: BepInEx\core\BepInEx.*.dll and the other files of BepInEx\core.
+
+UnityDoorstop 4.6.0
+  LGPL-2.1. https://github.com/NeighTools/UnityDoorstop
+  File: winhttp.dll, doorstop_config.ini.
+
+Il2CppInterop 1.6.0-ci.1188
+  LGPL-3.0. https://github.com/BepInEx/Il2CppInterop
+  Files: BepInEx\core\Il2CppInterop.*.dll.
+
+Libraries that BepInEx's own release also ships
+  BepInEx\core holds HarmonyX (0Harmony.dll), MonoMod, Mono.Cecil, AsmResolver,
+  Iced, Gee.External.Capstone, Cpp2IL and LibCpp2IL, Disarm, WasmDisassembler,
+  StableNameDotNet, SemanticVersioning, AssetRipper.Primitives and
+  AssetRipper.CIL, TerraFX.Interop.Windows and dobby. Each is under its own
+  licence, set by its authors. See their projects for the terms.
+
+.NET runtime
+  The dotnet folder is the Microsoft .NET runtime that BepInEx uses for IL2CPP
+  games. https://github.com/dotnet/runtime (MIT).
+
+Not included
+  No file of AI Mogul, no Unity file and no decompiled game code is in this
+  pack. The loader downloads Unity's base library files on the first start and
+  builds BepInEx\interop from the player's own game files.

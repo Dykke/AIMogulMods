@@ -1,0 +1,44 @@
+Source of the mod loader in this pack
+
+BepInEx and UnityDoorstop are under the GNU Lesser General Public License,
+version 2.1, and Il2CppInterop is under version 3 (licenses folder). This file
+says where the source of every part of the loader that is under those licences
+can be had, and what was changed.
+
+BepInEx (BepInEx\core\BepInEx.Unity.IL2CPP.dll is built from changed source)
+
+  Upstream: https://github.com/BepInEx/BepInEx
+  Base:     commit dbc82f05b8ea34833de5b6a723eb60dd8398e0b1
+            ("v6: Fix plugin loading on native arm64 macOS (#1405)"),
+            the source of the bleeding edge build 6.0.0-be.793.
+  Change:   bepinex-be793-aimogul.patch in this folder (a git diff against
+            that commit). It makes two kinds of change in
+            Runtimes/Unity/BepInEx.Unity.IL2CPP:
+            1. Il2CppInteropManager.cs builds the Unity version for the
+               runtime configuration with its release type and type number
+               included. Without them a game on Unity 6000.6.0 final is read
+               as an alpha, below 6000.6.0b1, and the wrong class layout is
+               chosen.
+            2. BepInEx.Unity.IL2CPP.csproj moves three package references
+               (Il2CppInterop.Generator, .HarmonySupport and .Runtime) from
+               1.5.3 to 1.6.0-ci.1188 and Samboy063.Cpp2IL.Core from
+               2022.1.0-development.1452 to 2022.1.0-development.1772, which
+               are needed for IL2CPP metadata version 108.
+  Rebuild:  check out that commit, run "git apply bepinex-be793-aimogul.patch",
+            build the BepInEx.Unity.IL2CPP project in Release with the .NET
+            SDK (the two packages come from the nuget.bepinex.dev and
+            nuget.samboy.dev feeds), and put the DLL in BepInEx\core. You may
+            replace the file with your own build.
+
+Il2CppInterop (BepInEx\core\Il2CppInterop.*.dll, not changed)
+
+  Upstream: https://github.com/BepInEx/Il2CppInterop, version 1.6.0-ci.1188,
+            commit adbe46feab50a79130e33f32fb24706d57743b45.
+
+UnityDoorstop (winhttp.dll, not changed)
+
+  Upstream: https://github.com/NeighTools/UnityDoorstop, version 4.6.0, as
+            shipped in the BepInEx build above.
+
+If you cannot reach these sources, ask the author for a copy of the changed
+BepInEx source: it is one patch file and it is in this pack.

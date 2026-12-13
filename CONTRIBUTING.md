@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. Pull requests are welcome for the Mod Manager, its Core library, the example mod and the modding guide.
+Thanks for helping. Pull requests are welcome for the Mod Manager, its Core library, the Alerts mod, the example mod and the modding guide.
 
 ## The rules
 
@@ -23,6 +23,7 @@ Thanks for helping. Pull requests are welcome for the Mod Manager, its Core libr
 
 ```powershell
 dotnet test tests\ModManager.Core.Tests
+dotnet test tests\Alerts.Core.Tests
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\check-public-source.ps1
 ```
 

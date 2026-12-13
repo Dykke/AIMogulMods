@@ -27,3 +27,7 @@ Made for Mod Manager API 1.0.0, tested with AI Mogul 1.0.11.
 ## The sample
 
 `examples/HelloMod` uses every piece in its smallest form. Read it beside these pages. F9 opens its window while a game is running.
+
+## A full mod
+
+`src/Mods/Alerts` is a real mod that players use: it reads the game each day, has a settings row for each alert and pauses the game or shows a message. Its rules live in `src/Alerts.Core` with no game types, so `tests/Alerts.Core.Tests` tests them without the game. It was written before the Mod Kit, so for save data and windows follow the kit pages here rather than Alerts.

@@ -8,3 +8,7 @@ updates:
     directory: /tests/ModManager.Core.Tests
     schedule:
       interval: monthly
+  - package-ecosystem: nuget
+    directory: /tests/Alerts.Core.Tests
+    schedule:
+      interval: monthly

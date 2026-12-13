@@ -20,9 +20,13 @@ jobs:
         with:
           dotnet-version: 9.0.x
       - name: Restore
-        run: dotnet restore tests/ModManager.Core.Tests --locked-mode
+        run: |
+          dotnet restore tests/ModManager.Core.Tests --locked-mode
+          dotnet restore tests/Alerts.Core.Tests --locked-mode
       - name: Test
-        run: dotnet test tests/ModManager.Core.Tests --no-restore -c Release
+        run: |
+          dotnet test tests/ModManager.Core.Tests --no-restore -c Release
+          dotnet test tests/Alerts.Core.Tests --no-restore -c Release
       - name: Source check
         shell: powershell
         run: powershell -NoProfile -ExecutionPolicy Bypass -File tools/check-public-source.ps1

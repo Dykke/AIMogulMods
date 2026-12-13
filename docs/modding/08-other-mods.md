@@ -24,6 +24,16 @@ By GPU Fab: `GameBootstrap.LoadData`, `Simulation.DailyHardware`, `MonthlyVendor
 
 By Alerts: `SaveStore.Load`.
 
+## Who patches what, in the game
+
+The **Shared game code** part of the Manage tab lists every game method that more than one mod patches, with the names of the mods. Under it, one line lists what the Mod Manager patches on behalf of every mod. When the tab is built, the same list goes to the log as a `Patch list:` line, once each time it changes.
+
+Two mods on one method is often fine, so the list is not a warning. When a player sees two mods clash, it shows where to look first.
+
+To be shown by name, give your Harmony instance your plugin GUID as its id, or the GUID followed by a dot and anything else (`yourname.mymod.research`). A mod registered with the manager is shown with the name in its `ModInfo`. Any other id is shown as it is.
+
+The list sees only Harmony patches. A mod that changes the game another way, such as a native hook, is not in it. If the list cannot be read, the tab says so and the console says why.
+
 ## Sharing a method
 
 - Prefer a postfix. A prefix that returns false stops the game's method and every patch that expected it to run.

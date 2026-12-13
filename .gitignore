@@ -1,0 +1,12 @@
+bin/
+obj/
+*.user
+.vs/
+.idea/
+.vscode/
+*.log
+interop/
+*.assets
+*.resS
+Directory.Build.local.props
+dist/

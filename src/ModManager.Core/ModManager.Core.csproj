@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>AIMogulMods.ModManager.Core</AssemblyName>
+    <RootNamespace>AIMogulMods.ModManager.Core</RootNamespace>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AIMogulMods.ModManager" />
+    <InternalsVisibleTo Include="AIMogulMods.AutoTest" />
+    <InternalsVisibleTo Include="ModManager.Core.Tests" />
+  </ItemGroup>
+
+</Project>

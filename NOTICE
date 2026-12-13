@@ -1,8 +1,8 @@
 AI Mogul Mod Manager
 Copyright (c) 2026 zicarius
 
-The Mod Manager, its Core library, the example mod and the modding guide are
-under the MIT licence in LICENSE. The loader files (BepInEx and UnityDoorstop,
+The Mod Manager, its Core library, the Alerts mod, the example mod and the
+modding guide are under the MIT licence in LICENSE. The loader files (BepInEx and UnityDoorstop,
 with our patch) keep their own licences, listed in licenses/ and
 THIRD-PARTY-NOTICES.txt.
 

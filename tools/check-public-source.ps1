@@ -1,6 +1,6 @@
 param(
     [string]$Root = '',
-    [string[]]$Paths = @('src/ModManager', 'src/ModManager.Core', 'examples'),
+    [string[]]$Paths = @('src/ModManager', 'src/ModManager.Core', 'src/Alerts.Core', 'src/Mods/Alerts', 'examples'),
     [string]$AllowFile = '',
     [string]$TracesFile = ''
 )

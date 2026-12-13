@@ -64,6 +64,6 @@ You can tell your players to install this loader and then your mod. Please link 
 
 The loader is [BepInEx](https://github.com/BepInEx/BepInEx) with a small change so it runs on this game, plus [Il2CppInterop](https://github.com/BepInEx/Il2CppInterop) and [UnityDoorstop](https://github.com/NeighTools/UnityDoorstop). BepInEx and UnityDoorstop are under the LGPL 2.1 and Il2CppInterop under the LGPL 3.0. Where to get the source of each part and what was changed: [LOADER-SOURCE.txt](LOADER-SOURCE.txt), the [patch](bepinex-be793-aimogul.patch) and [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). The same files are inside the zip, in `BepInEx\AIMogulLoader\`.
 
-The Mod Manager, its example mod and the modding guide, whose source is in this repository, are under the MIT licence in [LICENSE](LICENSE). Forks: please read [NOTICE](NOTICE).
+The Mod Manager, the Alerts mod, the example mod and the modding guide, whose source is in this repository, are under the MIT licence in [LICENSE](LICENSE). Forks: please read [NOTICE](NOTICE).
 
 Not made by or endorsed by KisekiWorks. No game files, game code or game assets are included.

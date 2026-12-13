@@ -1,52 +1,52 @@
-# AI Mogul Mods (beta)
+# AI Mogul Mods
 
-Two mods for [AI Mogul](https://store.steampowered.com/app/5584050/) on Windows, by zicarius.
+Mods for [AI Mogul](https://store.steampowered.com/app/5584050/) on Windows, by zicarius.
 
-- **Mod Manager**: turn mods on and off, change their settings and keys, and keep your Steam record clean if you want to.
-- **GPU Fab**: build a chip fab in a city, design your own chips, use them in your data centers and sell the rest to rivals and the market. The fab pays you at the start of each quarter.
+Right now this page has one download: **the AI Mogul Loader**, the base that every BepInEx mod for AI Mogul needs. It is BepInEx 6.0.0-be.793 (IL2CPP) with one small change so it runs on this game, plus UnityDoorstop. On its own it changes nothing in the game. It lets mods load, ours and anyone else's.
 
-**[Download the latest version](https://github.com/Dykke/AIMogulMods/releases/latest)**
+**[Download the loader](https://github.com/Dykke/AIMogulMods/releases/latest)** (`AIMogulLoader-1.0.0.zip`)
+
+The Mod Manager and GPU Fab are not available at the moment. The 0.1.0 pack was taken down, and both come back later as their own downloads on this page.
 
 ## Before you install
 
-- Tested with AI Mogul **v1.0.11** only, on one PC. A game update can break the mods until a new version is out.
+- Tested with AI Mogul **v1.0.11** only. A game update can break the loader until a new version is out.
 - Single player only.
-- **Back up your saves first**: `%USERPROFILE%\AppData\LocalLow\KisekiWorks\AI Mogul\Saves`
-- **A save in which you researched a Silicon technology only loads while the mods are installed.** Without them the game shows "error 4-4256" and leaves the save unchanged. Put the mods back and it loads again.
-- The fab's balance was tuned in a sandbox game and is not checked over a long normal game. The payout can still be large.
+- Back up your saves first: `%USERPROFILE%\AppData\LocalLow\KisekiWorks\AI Mogul\Saves`
 
 ## Install
 
 1. Close AI Mogul.
 2. In Steam, right click AI Mogul, then Manage, then Browse local files. This is the folder that holds `AIMogul.exe`.
-3. Unzip the pack into that folder. If Windows asks, replace the files.
-4. Start the game from Steam. The first start takes about a minute longer and needs the internet, because the loader downloads Unity's base files and builds its own files from your game.
-5. If the main menu has a **Mods** entry between Settings and Quit, the install worked.
+3. Unzip `AIMogulLoader-1.0.0.zip` into that folder. If Windows asks, replace the files.
+4. Start the game from Steam. The first start takes about a minute longer and needs the internet, because the loader downloads Unity's base files and builds its own files from your game. Later starts are normal.
+5. Open `BepInEx\LogOutput.log` in the game folder. If it has the line `Chainloader startup complete`, the install worked.
 
-Your antivirus may warn about `winhttp.dll`. It is the loader's entry point (UnityDoorstop), used by BepInEx mod packs.
+Then add the mods you want, the way their own read me says. Most go in `BepInEx\plugins`.
 
-## Open the mods
+Your antivirus may warn about `winhttp.dll`. It is the loader's entry point (UnityDoorstop), the same file every BepInEx mod pack uses.
 
-Use the **Mods** entry on the main menu, or in a game the gear menu at the top right. Keys are set for a numpad:
+## Already have the 0.1.0 pack?
 
-| Key | Opens |
-|---|---|
-| Numpad / | Mod Manager, mods on and off |
-| Numpad 0 | Settings, hotkeys and profiles |
-| Numpad * | Console, with a Copy button |
-| Numpad 7 | GPU Fab window (while a game is running) |
+It keeps working. It holds the same loader, so you do not need this download as well. If you researched a Silicon technology with GPU Fab, keep the mods installed: that save only loads while they are.
 
-No numpad? Open Mod configs from the Mods entry and give each key a new one.
+## Uninstall
 
-The full guide, including how the fab works and how to uninstall, is in `AIMogulMods-README.txt` inside the zip.
+Close the game, then delete from the game folder: `winhttp.dll`, `doorstop_config.ini`, the `dotnet` folder, the `BepInEx` folder and `AIMogulLoader-README.txt`. To switch every mod off without removing anything, rename `winhttp.dll` to `winhttp.dll.off`.
 
 ## Check your download
 
-In PowerShell, compare the result with the `.sha256` file on the release:
+Next to the zip on the release is a `.sha256` file. In PowerShell, in the folder that holds the zip:
 
 ```powershell
-Get-FileHash .\AIMogulMods-0.1.0.zip -Algorithm SHA256
+Get-FileHash .\AIMogulLoader-1.0.0.zip -Algorithm SHA256
 ```
+
+The hash must match the one in the `.sha256` file. The only official downloads are the releases on this page.
+
+## For modders
+
+You can tell your players to install this loader and then your mod. Please link to this page or to the release instead of re-uploading the zip, so players always get the checked file.
 
 ## Report a problem
 
@@ -54,8 +54,8 @@ Get-FileHash .\AIMogulMods-0.1.0.zip -Algorithm SHA256
 
 ## Licence and credits
 
-The mods are free to use and are not open source: see [LICENSE.txt](LICENSE.txt). Please link to this page instead of re-uploading the files.
+The loader is [BepInEx](https://github.com/BepInEx/BepInEx) with a small change so it runs on this game, plus [Il2CppInterop](https://github.com/BepInEx/Il2CppInterop) and [UnityDoorstop](https://github.com/NeighTools/UnityDoorstop). BepInEx and UnityDoorstop are under the LGPL 2.1 and Il2CppInterop under the LGPL 3.0. Where to get the source of each part and what was changed: [LOADER-SOURCE.txt](LOADER-SOURCE.txt), the [patch](bepinex-be793-aimogul.patch) and [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). The same files are inside the zip, in `BepInEx\AIMogulLoader\`.
 
-The pack includes [BepInEx](https://github.com/BepInEx/BepInEx) with a small change so it runs on this game, plus [Il2CppInterop](https://github.com/BepInEx/Il2CppInterop) and [UnityDoorstop](https://github.com/NeighTools/UnityDoorstop). See [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt), [LOADER-SOURCE.txt](LOADER-SOURCE.txt) and the [patch](bepinex-be793-aimogul.patch).
+Our own mods are covered by [LICENSE.txt](LICENSE.txt).
 
 Not made by or endorsed by KisekiWorks. No game files, game code or game assets are included.

@@ -1,0 +1,17 @@
+AI Mogul Mod Manager
+Copyright (c) 2026 zicarius
+
+The Mod Manager, its Core library, the example mod and the modding guide are
+under the MIT licence in LICENSE. The loader files (BepInEx and UnityDoorstop,
+with our patch) keep their own licences, listed in licenses/ and
+THIRD-PARTY-NOTICES.txt.
+
+If you fork this project and ship your own build, please:
+  - give it a different name, so players do not take it for ours;
+  - change the BepInEx plugin GUID (zicarius.aimogulmods.modmanager) and the
+    assembly names that start with AIMogulMods.;
+  - do not sign it with our key or point players to our releases for it.
+
+The only official downloads are the releases of github.com/Dykke/AIMogulMods.
+AI Mogul is a game by KisekiWorks. This project is not made or endorsed by them,
+and holds none of the game's files or code.

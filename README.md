@@ -2,15 +2,17 @@
 
 Mods for [AI Mogul](https://store.steampowered.com/app/5584050/) on Windows, by zicarius.
 
-**[Download the latest release](https://github.com/Dykke/AIMogulMods/releases/latest)**. It has three zips. Install them in this order:
+**[Download the latest release](https://github.com/Dykke/AIMogulMods/releases/latest)**. Install in this order: the loader, the Mod Manager, then the mods, either as one bundle or one zip per mod.
 
 | Zip | What it is | Needs |
 |---|---|---|
 | `AIMogulLoader-1.0.0.zip` | The loader every BepInEx mod for AI Mogul needs: BepInEx 6.0.0-be.793 (IL2CPP) with one small change so it runs on this game, plus UnityDoorstop. On its own it changes nothing in the game. | nothing |
 | `AIMogulModManager-1.0.0.zip` | The Mod Manager: turns mods on and off and holds their settings, keys and profiles. Opens from a Mods entry in the game's menus. Works for any mod built on it, not only ours. | the loader |
-| `AIMogulMods-0.3.0.zip` | Two mods. **GPU Fab**: build a chip fab in a city, design your own chips, use them in your data centers and sell the rest. **Alerts**: pauses the game or shows a message when something needs you (no research, low cash, a finished model, an offer and more). | the loader and the Mod Manager |
+| `AIMogulMods-0.3.0.zip` | The bundle: both mods below in one zip. | the loader and the Mod Manager |
+| `AIMogulGpuFab-0.4.0.zip` | **GPU Fab** alone: build a chip fab in a city, design your own chips, use them in your data centers and sell the rest. | the loader and the Mod Manager |
+| `AIMogulAlerts-0.2.0.zip` | **Alerts** alone: pauses the game or shows a message when something needs you (no research, low cash, a finished model, an offer and more). | the loader and the Mod Manager |
 
-Other modders' mods need only the loader, and the Mod Manager if they say so.
+The bundle and the single zips hold the same mod files, so take the bundle or the mods you want, not both. Other modders' mods need only the loader, and the Mod Manager if they say so.
 
 ## Before you install
 
@@ -25,8 +27,8 @@ Other modders' mods need only the loader, and the Mod Manager if they say so.
 3. Unzip `AIMogulLoader-1.0.0.zip` into that folder. If Windows asks, replace the files.
 4. Start the game from Steam. The first start takes about a minute longer and needs the internet, because the loader downloads Unity's base files and builds its own files from your game. Later starts are normal.
 5. Open `BepInEx\LogOutput.log` in the game folder. If it has the line `Chainloader startup complete`, the loader works. Close the game.
-6. Unzip `AIMogulModManager-1.0.0.zip` into the same folder, then `AIMogulMods-0.3.0.zip`.
-7. Start the game. The main menu has a Mods entry between Settings and Quit: GPU Fab and Alerts are in its list. Each zip has a read me with the keys and settings.
+6. Unzip `AIMogulModManager-1.0.0.zip` into the same folder, then `AIMogulMods-0.3.0.zip` (or `AIMogulGpuFab-0.4.0.zip` and `AIMogulAlerts-0.2.0.zip`, as you like).
+7. Start the game. The main menu has a Mods entry between Settings and Quit: the mods you installed are in its list. Each zip has a read me with the keys and settings.
 
 Your antivirus may warn about `winhttp.dll`. It is the loader's entry point (UnityDoorstop), the same file every BepInEx mod pack uses.
 
@@ -36,11 +38,11 @@ Unzip the three zips over it as above. If you researched a Silicon technology wi
 
 ## Uninstall
 
-Each zip's read me lists its files. To take everything out, close the game, then delete from the game folder: `winhttp.dll`, `doorstop_config.ini`, the `dotnet` folder, the `BepInEx` folder and the three read me files. Mod settings are in `%APPDATA%\AIMogulMods`. To switch every mod off without removing anything, rename `winhttp.dll` to `winhttp.dll.off`.
+Each zip's read me lists its files. To take everything out, close the game, then delete from the game folder: `winhttp.dll`, `doorstop_config.ini`, the `dotnet` folder, the `BepInEx` folder and the read me files (`AIMogul*-README.txt`). Mod settings are in `%APPDATA%\AIMogulMods`. To switch every mod off without removing anything, rename `winhttp.dll` to `winhttp.dll.off`.
 
 ## Check your download
 
-Next to each zip on the release is a `.sha256` file. In PowerShell, in the folder that holds the zip (the loader as the example, the same for the other two):
+Next to each zip on the release is a `.sha256` file. In PowerShell, in the folder that holds the zip (the loader as the example, the same for the others):
 
 ```powershell
 Get-FileHash .\AIMogulLoader-1.0.0.zip -Algorithm SHA256

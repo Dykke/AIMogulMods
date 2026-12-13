@@ -44,6 +44,14 @@ Get-FileHash .\AIMogulLoader-1.0.0.zip -Algorithm SHA256
 
 The hash must match the one in the `.sha256` file. The only official downloads are the releases on this page.
 
+Releases are signed: next to the `.sha256` is a `.sha256.sig`, made with our release key. To check it, download [allowed_signers](allowed_signers) from this repository into the same folder, then in PowerShell:
+
+```powershell
+cmd /c "ssh-keygen -Y verify -f allowed_signers -I zicarius -n file -s AIMogulLoader-1.0.0.zip.sha256.sig < AIMogulLoader-1.0.0.zip.sha256"
+```
+
+It must say `Good "file" signature for zicarius`. The key's fingerprint is `SHA256:ZPobQ9jF+j0SSI4BzFjugrb430RopYW2XSntUULLA9A`. Run it through `cmd` as shown: PowerShell cannot feed the file in the way the check needs.
+
 ## For modders
 
 You can tell your players to install this loader and then your mod. Please link to this page or to the release instead of re-uploading the zip, so players always get the checked file.

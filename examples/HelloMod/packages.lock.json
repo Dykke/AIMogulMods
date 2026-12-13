@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net6.0": {
+      "AIMogulMods.ModManager": {
+        "type": "Project",
+        "dependencies": {
+          "AIMogulMods.ModManager.Core": "[0.1.0, )"
+        }
+      },
+      "AIMogulMods.ModManager.Core": {
+        "type": "Project"
+      }
+    }
+  }
+}

@@ -18,10 +18,10 @@ Get-FileHash <zip> -Algorithm SHA256
 
 The hash must match the text in the `.sha256` file.
 
-Once release signing is set up, this repository holds an `allowed_signers` file with our public key, and each `.sha256` gets a `.sha256.sig` beside it. Check it with the OpenSSH client that comes with Windows:
+Each `.sha256` also has a `.sha256.sig` beside it, signed with our release key. The public key is in `allowed_signers` in this repository. Download that file into the same folder, then check the signature with the OpenSSH client that comes with Windows. In PowerShell, run it through `cmd` exactly as shown, since PowerShell cannot feed a file to a program the way this check needs:
 
 ```powershell
-ssh-keygen -Y verify -f allowed_signers -I zicarius -n file -s <zip>.sha256.sig < <zip>.sha256
+cmd /c "ssh-keygen -Y verify -f allowed_signers -I zicarius -n file -s <zip>.sha256.sig < <zip>.sha256"
 ```
 
 It must say `Good "file" signature for zicarius`. Then compare the hash as above.
